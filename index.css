@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 20vh;
+  min-height: 100vh;
+}
+
+#scene {
+  position: relative;
+
+  overflow: visible;
+  background: #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 54px;
+}
+
+#counter {
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: #000000;
+  font-family: "baudot", sans-serif;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+
+
+/* ── 블리스터 팩 ── */
+
+#pack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.45) 0%, transparent 50%),
+    linear-gradient(145deg, #d4d4d4 0%, #c0bebe 30%, #b8b6b6 55%, #c6c4c4 75%, #aeacac 100%);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+#pack::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px);
+  background-size: 5px 5px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 셀 & 버블 ── */
+
+.cell {
+  width: 70px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bbl {
+  width: 66px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  background:
+    radial-gradient(ellipse at 36% 28%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.0) 52%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.10) 0%, rgba(200,200,220,0.08) 45%, rgba(140,140,160,0.14) 75%, rgba(80,80,100,0.20) 100%),
+    linear-gradient(155deg, rgba(160,158,158,0.62) 0%, rgba(136,134,134,0.62) 40%, rgba(146,144,144,0.62) 100%);
+  backdrop-filter: blur(1px);
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.15),
+    inset 0 2px 5px rgba(255,255,255,0.75),
+    inset 0 -2px 5px rgba(0,0,0,0.10),
+    0 0 0 1px rgba(255,255,255,0.30);
+}
+
+.cell:not(.done) .bbl:hover {
+  transform: scale(1.07);
+  box-shadow:
+    0 8px 18px rgba(0,0,0,0.28),
+    inset 0 3px 6px rgba(255,255,255,0.55),
+    inset 0 -3px 6px rgba(0,0,0,0.2);
+}
+
+/* 뽑힌 셀 */
+.cell.done .bbl {
+  background: linear-gradient(155deg, #a09e9e 0%, #888686 40%, #929090 100%);
+  cursor: default;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    inset 0 3px 8px rgba(0,0,0,0.38),
+    inset 0 -1px 3px rgba(255,255,255,0.08);
+}
+
+.cell.done .bbl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 5px,
+    rgba(255,255,255,0.22) 5px,
+    rgba(255,255,255,0.22) 7px
+  );
+}
+
+/* ── 알약 ── */
+
+.pill {
+  width: 40px;
+  height: 36px;
+  background:
+    radial-gradient(ellipse at 38% 26%, rgba(255,230,238,0.98) 0%, rgba(238,148,178,0.96) 44%, rgba(205,95,140,0.98) 100%);
+  clip-path: path('M20 34C20 34,2 22,2 12C2 6,8 1,14 4C17 5,20 9,20 9C20 9,23 5,26 4C32 1,38 6,38 12C38 22,20 34,20 34Z');
+  filter: drop-shadow(0 2px 4px rgba(90,0,20,0.55));
+  transition: transform 0.1s ease;
+}
+
+.cell:not(.done) .bbl:hover .pill {
+  transform: scale(1.06) translateY(-1px);
+}
+
+/* ── 떨어지는 알약 ── */
+
+.falling-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 50;
+  width: 40px;
+  height: 36px;
+  background:
+    radial-gradient(ellipse at 38% 26%, rgba(255,230,238,0.98) 0%, rgba(238,148,178,0.96) 44%, rgba(205,95,140,0.98) 100%);
+  clip-path: path('M20 34C20 34,2 22,2 12C2 6,8 1,14 4C17 5,20 9,20 9C20 9,23 5,26 4C32 1,38 6,38 12C38 22,20 34,20 34Z');
+  filter: drop-shadow(0 4px 8px rgba(90,0,20,0.55));
+}
+
+/* ── UI 텍스트 ── */
+
+#hint {
+  margin-bottom: 26px;
+  font-size: 25px;
+  letter-spacing: 0.24em;
+  color: #000000;
+  font-family: "baudot", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  transition: opacity 0.6s;
+}
+
+#done-msg {
+  position: absolute;
+  bottom: 52px;
+  font-family: "baudot", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 15px;
+  color: #a06070;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity 1.4s;
+}
+
+#done-msg.show {
+  opacity: 1;
+}
